@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ramnad Mart supermarket stories, grocery tips and local offers.">
+  <title>Ramnad Mart | Home</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">RM</span><span>Ramnad <b>Mart</b><small>FRESH CHOICES, BETTER LIVING</small></span></a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a class="active" href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="create.html">Write a Blog</a>
+      <a href="login.html" data-auth-link>Login</a>
+      <a class="nav-cta" href="register.html" data-register-link>Join Us</a>
+      <button class="text-button hidden" data-logout>Logout</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">YOUR LOCAL SUPERMARKET COMMUNITY</span>
+        <h1>Good food.<br><span>Good stories.</span><br>Good living.</h1>
+        <p>Discover grocery tips, fresh-food ideas, shopping guides and supermarket updates from Ramnad.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#latest">Explore Stories</a>
+          <a class="button button-light" href="create.html">Write a Blog</a>
+        </div>
+        <div class="hero-note"><span class="status-dot"></span> Sharing useful ideas with our Ramanathapuram community</div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=85" alt="Fresh fruits and vegetables in a grocery market">
+        <div class="floating-note"><strong>Fresh picks</strong><span>Everyday inspiration</span></div>
+      </div>
+    </section>
+
+    <section class="benefit-strip">
+      <div><span>🥬</span><b>Fresh food ideas</b><small>Simple everyday tips</small></div>
+      <div><span>🛒</span><b>Smart shopping</b><small>Make a useful list</small></div>
+      <div><span>📍</span><b>Ramnad community</b><small>Local stories and updates</small></div>
+    </section>
+
+    <section class="section" id="latest">
+      <div class="section-heading">
+        <div><span class="eyebrow">READ • LEARN • SHARE</span><h2>Latest supermarket stories</h2><p class="muted">Ideas and updates for smarter everyday shopping.</p></div>
+        <input id="search-input" class="search-input" type="search" placeholder="Search stories..." aria-label="Search stories">
+      </div>
+      <div id="blog-list" class="blog-grid"></div>
+      <p id="empty-message" class="empty-state hidden">No stories found. Try another search or publish the first blog!</p>
+    </section>
+    <section class="join-banner">
+      <div><span class="eyebrow">HAVE AN IDEA TO SHARE?</span><h2>Your story belongs here.</h2><p>Share a grocery tip, recipe idea or helpful shopping guide with the community.</p></div>
+      <a class="button button-white" href="create.html">Create a Blog →</a>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark">RM</span><span>Ramnad <b>Mart</b><small>FRESH CHOICES, BETTER LIVING</small></span></a><p>© 2026 Ramnad Mart Blog Project · Built for learning</p></footer>
+</body>
+</html>

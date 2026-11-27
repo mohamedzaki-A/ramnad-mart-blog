@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Ramnad Mart</title><link rel="stylesheet" href="css/style.css"><script src="js/app.js" defer></script>
+</head>
+<body class="auth-page">
+  <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">RM</span><span>Ramnad <b>Mart</b><small>FRESH CHOICES, BETTER LIVING</small></span></a><a class="back-link" href="index.html">← Back to home</a></header>
+  <main class="auth-wrap"><section class="auth-card">
+    <span class="eyebrow">JOIN OUR COMMUNITY</span><h1>Create your account</h1><p class="muted">Register to publish and manage your supermarket stories.</p>
+    <form id="register-form">
+      <label for="register-name">Full name</label><input id="register-name" type="text" required minlength="2" autocomplete="name" placeholder="Your name">
+      <label for="register-email">Email address</label><input id="register-email" type="email" required autocomplete="email" placeholder="you@example.com">
+      <label for="register-password">Password</label><input id="register-password" type="password" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters">
+      <p id="register-message" class="form-message" role="status"></p>
+      <button class="button button-primary full-width" type="submit">Create Account</button>
+    </form>
+    <p class="auth-switch">Already have an account? <a href="login.html">Login</a></p>
+    <p class="demo-note">Demo only: information is stored in this browser. Do not enter a real or reused password.</p>
+  </section></main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Ramnad Mart</title><link rel="stylesheet" href="css/style.css"><script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">RM</span><span>Ramnad <b>Mart</b><small>FRESH CHOICES, BETTER LIVING</small></span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="nav-links"><a href="index.html">Home</a><a class="active" href="dashboard.html">Dashboard</a><a href="create.html">Write a Blog</a><a href="login.html" data-auth-link>Login</a><button class="text-button hidden" data-logout>Logout</button></nav>
+  </header>
+  <main class="page-container">
+    <section class="dashboard-intro"><div><span class="eyebrow">YOUR WRITING SPACE</span><h1>My Dashboard</h1><p class="muted" id="welcome-message">Manage the stories you have published.</p></div><a class="button button-primary" href="create.html">＋ Create New Blog</a></section>
+    <section class="section compact-section"><div class="section-heading"><div><h2>My published stories</h2><p class="muted">Your articles will appear here after publishing.</p></div></div><div id="dashboard-list" class="blog-grid"></div><p id="dashboard-empty" class="empty-state hidden">You haven't published any blogs yet. Select “Create New Blog” to begin.</p></section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark">RM</span><span>Ramnad <b>Mart</b><small>FRESH CHOICES, BETTER LIVING</small></span></a><p>Keep creating. Keep sharing.</p></footer>
+</body>
+</html>
