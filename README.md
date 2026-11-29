@@ -7,6 +7,9 @@ A beginner-friendly responsive frontend project for Codomax Digital Module 01. I
 ## 1. Project features
 
 - Home page with supermarket theme and latest blog stories
+- Five blog topic categories with related images
+- 15 ready-made blog posts across all five topics
+- Three demo community accounts (password: zaki123)
 - Registration form
 - Login form
 - Dashboard showing the current user's blog posts
@@ -26,6 +29,12 @@ ramnad-mart-blog/
 ├── create.html
 ├── css/
 │   └── style.css
+├── images/
+│   ├── fruits-vegetables.jpg
+│   ├── grocery-tips.jpg
+│   ├── recipes-food.jpg
+│   ├── ramnad-updates.jpg
+│   └── offers-updates.jpg
 ├── js/
 │   └── app.js
 └── README.md

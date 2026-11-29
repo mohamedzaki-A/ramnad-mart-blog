@@ -6,14 +6,20 @@ const USERS_KEY = "ramnad_mart_users";
 const CURRENT_USER_KEY = "ramnad_mart_current_user";
 const POSTS_KEY = "ramnad_mart_posts";
 
-// 1a. Blog topic categories shown on the site.
+// 1a. Blog topic categories shown on the site, with a related image for each.
 const BLOG_TOPICS = [
-  { name: "Fresh Fruits & Vegetables", icon: "🥭", desc: "Seasonal fruits, green vegetables and picking the freshest produce." },
-  { name: "Grocery & Shopping Tips", icon: "🛒", desc: "Checklists, money-saving ideas and pantry essentials." },
-  { name: "Recipes & Food", icon: "🍛", desc: "Traditional Ramnad recipes, healthy breakfasts and family lunches." },
-  { name: "Ramnad Local Updates", icon: "📍", desc: "Market news, farmers, local products and community events." },
-  { name: "Offers & Product Updates", icon: "🏷️", desc: "Weekly offers, new arrivals and festival shopping specials." }
+  { name: "Fresh Fruits & Vegetables", icon: "🥭", image: "images/fruits-vegetables.jpg", desc: "Seasonal fruits, green vegetables and picking the freshest produce." },
+  { name: "Grocery & Shopping Tips", icon: "🛒", image: "images/grocery-tips.jpg", desc: "Checklists, money-saving ideas and pantry essentials." },
+  { name: "Recipes & Food", icon: "🍛", image: "images/recipes-food.jpg", desc: "Traditional Ramnad recipes, healthy breakfasts and family lunches." },
+  { name: "Ramnad Local Updates", icon: "📍", image: "images/ramnad-updates.jpg", desc: "Market news, farmers, local products and community events." },
+  { name: "Offers & Product Updates", icon: "🏷️", image: "images/offers-updates.jpg", desc: "Weekly offers, new arrivals and festival shopping specials." }
 ];
+
+// Map a post's category to its related image (used on blog cards).
+function categoryImage(category) {
+  const topic = BLOG_TOPICS.find(topic => topic.name === category);
+  return topic ? topic.image : "images/grocery-tips.jpg";
+}
 
 // 1b. Demo community accounts and their blog posts.
 // These are seeded into localStorage the first time the site is opened.
@@ -306,6 +312,7 @@ if (createForm) {
 // 12. Reusable function: turn one blog object into a visible blog card.
 function createPostCard(post) {
   return `<article class="blog-card">
+    <img class="blog-image" src="${escapeHTML(categoryImage(post.category))}" alt="${escapeHTML(post.category)}" loading="lazy">
     <span class="blog-category">${escapeHTML(post.category)}</span>
     <h3>${escapeHTML(post.title)}</h3>
     <p>${escapeHTML(post.excerpt)}</p>
@@ -318,6 +325,7 @@ const topicList = document.getElementById("topic-list");
 if (topicList) {
   topicList.innerHTML = BLOG_TOPICS.map(topic =>
     `<a class="topic-card" href="#latest" data-topic="${escapeHTML(topic.name)}">
+      <img class="topic-image" src="${escapeHTML(topic.image)}" alt="${escapeHTML(topic.name)}" loading="lazy">
       <span class="topic-icon">${topic.icon}</span>
       <b>${escapeHTML(topic.name)}</b>
       <small>${escapeHTML(topic.desc)}</small>
