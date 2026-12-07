@@ -2,82 +2,93 @@
 
 **Tagline:** Fresh Choices, Better Living.
 
-A beginner-friendly responsive frontend project for Codomax Digital Module 01. It is built with HTML, CSS and vanilla JavaScript.
+A beginner-friendly full-stack blog application for Codomax Digital. The frontend is HTML, CSS and vanilla JavaScript; the backend is Node.js + Express with MongoDB (Mongoose) and JWT authentication.
 
 ## 1. Project features
 
-- Home page with supermarket theme and latest blog stories
+- Home page with supermarket theme and latest blog stories loaded from MongoDB
 - Five blog topic categories with related images
-- 15 ready-made blog posts across all five topics
+- 15 ready-made blog posts across all five topics (seeded into the database)
 - Three demo community accounts (password: zaki123)
-- Registration form
-- Login form
-- Dashboard showing the current user's blog posts
-- Create Blog form with categories
+- Registration and login with **JWT authentication** (7-day tokens)
+- Passwords hashed with **bcrypt** - never stored as plain text
+- **Blog detail page** (`blog.html?id=...`) to read one full story
+- Dashboard showing only the logged-in user's blog posts
+- **Full CRUD**: Create, Read, Update (`edit.html`) and Delete blogs
 - Search posts by title, category or description
 - Mobile responsive navigation and layouts
-- Browser localStorage for demo data
 
 ## 2. Folder structure
 
 ```text
 ramnad-mart-blog/
-├── index.html
-├── login.html
-├── register.html
-├── dashboard.html
-├── create.html
+├── index.html          # Home: topics + all blogs from the API
+├── blog.html           # Blog detail page (one full story)
+├── login.html          # Login (JWT session)
+├── register.html       # Registration
+├── dashboard.html      # Only the logged-in user's blogs (edit/delete)
+├── create.html         # Create Blog form
+├── edit.html           # Edit Blog form
 ├── css/
 │   └── style.css
-├── images/
-│   ├── fruits-vegetables.jpg
-│   ├── grocery-tips.jpg
-│   ├── recipes-food.jpg
-│   ├── ramnad-updates.jpg
-│   └── offers-updates.jpg
+├── images/             # Category images
 ├── js/
-│   └── app.js
+│   └── app.js          # Frontend logic (fetches the REST API)
+├── backend/
+│   ├── server.js       # Express API: auth, blog CRUD, static serving
+│   ├── seed.js         # Seeds demo users + posts (npm run seed)
+│   ├── demo-posts.js   # The 15 demo blog posts
+│   ├── models/
+│   │   ├── User.js     # Mongoose user schema (bcrypt hash)
+│   │   └── Post.js     # Mongoose blog post schema
+│   ├── .env            # MONGODB_URI, JWT_SECRET, PORT (git-ignored)
+│   └── package.json
 └── README.md
 ```
 
 ## 3. Requirements
 
-- Visual Studio Code
-- Google Chrome, Microsoft Edge or Firefox
-- VS Code Live Server extension (recommended)
+- Node.js 18+ (npm comes with it)
+- A MongoDB database (free [MongoDB Atlas](https://www.mongodb.com/cloud/atlas/register) M0 cluster works)
 - Git (for GitHub upload)
 
-No Node.js, npm, database or build command is needed for this beginner frontend version.
+## 4. Run the application
 
-## 4. Run in VS Code
+1. Open the project folder in VS Code.
+2. Open a terminal and install backend dependencies:
+   ```bash
+   cd backend
+   npm install
+   ```
+3. Create `backend/.env` with your own values:
+   ```env
+   MONGODB_URI=mongodb+srv://USER:PASSWORD@YOUR-CLUSTER.mongodb.net/
+   JWT_SECRET=any-long-random-string
+   PORT=5000
+   ```
+4. Seed the demo accounts and 15 demo posts (first time only):
+   ```bash
+   npm run seed
+   ```
+5. Start the server:
+   ```bash
+   npm start
+   ```
+6. Open **http://localhost:5000** in your browser.
 
-1. Download `ramnad-mart-blog.zip`.
-2. Extract the ZIP file.
-3. Open VS Code.
-4. Select **File → Open Folder**.
-5. Choose the extracted `ramnad-mart-blog` folder.
-6. Open Extensions (Ctrl+Shift+X).
-7. Search for **Live Server** and install it.
-8. Open `index.html`.
-9. Right-click inside the file and select **Open with Live Server**.
-10. The website opens in your browser.
-
-You can also open `index.html` directly in a browser, but Live Server is recommended.
+The Express server also serves the frontend, so no Live Server is needed. During development you can still use Live Server on `index.html`, but the frontend must then be opened through the backend URL so the API calls to `http://localhost:5000/api` work.
 
 ## 5. Test the application
 
-1. Open Register.
-2. Create a demo account with a name, email and a test password.
-3. The app sends you to Dashboard.
-4. Select **Create New Blog**.
-5. Enter a title, category, short description and story.
-6. Click **Publish Blog**.
-7. The new story appears on your Dashboard.
-8. Open Home to see the published story.
-9. Use the search box to filter stories.
-10. Logout and login again to test the demo login.
-
-Data is stored in the same browser using localStorage. It does not automatically sync to another browser or computer.
+1. Open http://localhost:5000 - the home page lists all 15 blogs from MongoDB.
+2. Click any blog card - the detail page opens the full story.
+3. Login with a demo account (password `zaki123`): currentgenz@ramnadmart.com / ramnadshopper@ramnadmart.com / marketwatcher@ramnadmart.com.
+4. The dashboard shows only that user's blogs, each with **Edit** and **Delete** buttons.
+5. Create a new blog - it appears on the dashboard and the home page.
+6. Edit it (title, category, description or story) and save.
+7. Delete it (confirm the dialog).
+8. Use the search box on Home to filter stories.
+9. Logout and login again to test the JWT session.
 
 ## 6. Understand the code
 
@@ -95,6 +106,23 @@ Each HTML page links to the same CSS file and JavaScript file:
 <script src="js/app.js" defer></script>
 ```
 The `defer` attribute tells the browser to run the JavaScript after the HTML has been parsed.
+
+### The backend API (`backend/server.js`)
+The backend is a REST API built with Express and Mongoose:
+
+| Method | Endpoint | Access | Purpose |
+|---|---|---|---|
+| POST | `/api/auth/register` | public | Create an account (bcrypt-hashed password) |
+| POST | `/api/auth/login` | public | Login, returns a JWT token |
+| GET | `/api/auth/me` | private | Get the logged-in user's profile |
+| GET | `/api/blogs` | public | All blogs (supports `?search=` and `?category=`) |
+| GET | `/api/blogs/:id` | public | One blog by id (detail page) |
+| GET | `/api/my-blogs` | private | Only the logged-in user's blogs |
+| POST | `/api/blogs` | private | Create a blog |
+| PUT | `/api/blogs/:id` | private (owner) | Update a blog |
+| DELETE | `/api/blogs/:id` | private (owner) | Delete a blog |
+
+"Private" routes require the header `Authorization: Bearer <token>`; the server verifies the JWT before responding. Owner checks stop users from editing or deleting other people's blogs.
 
 ### CSS file
 `css/style.css` controls:
@@ -117,22 +145,25 @@ This displays three columns on a wide screen. Media queries reduce the number of
 
 ### JavaScript file
 `js/app.js` controls application behaviour:
-- `readData()` reads JSON from localStorage.
-- `saveData()` stores JSON in localStorage.
-- `getCurrentUser()` gets the logged-in demo user.
-- `getPosts()` gets saved blog posts.
+- `apiFetch()` calls the backend REST API and attaches the JWT `Authorization` header.
+- `saveSession()` / `clearSession()` / `getCurrentUser()` manage the login session in localStorage.
 - `addEventListener()` listens for form submissions and button clicks.
 - `preventDefault()` stops the form from refreshing the page.
-- `push()` adds a new user or post to an array.
-- `find()` checks for a matching user.
-- `filter()` selects posts matching a search or account.
+- `filter()` selects posts matching a search.
 - `map()` turns post objects into HTML cards.
 - `innerHTML` displays those cards.
 - `escapeHTML()` escapes special HTML characters in user-entered text.
 
+### The database (MongoDB)
+Mongoose stores data in two collections:
+- `users` - name, email, bcrypt password hash, timestamps.
+- `posts` - title, category, excerpt, content, author, authorId (reference to the user), timestamps.
+
+Run `npm run seed` in `backend/` to reset the database to the 3 demo accounts and 15 demo posts.
+
 ## 7. Important security note
 
-This is a frontend learning/demo project, not production authentication. The demo password is stored in browser localStorage and is not secure. Do not use a real or reused password. A real supermarket application needs a backend, secure password hashing, server-side authentication, database, authorization and input validation.
+This is a learning project. It does use real security basics - bcrypt password hashing and JWT-protected routes - but the demo password `zaki123` is public and the JWT secret lives in a local `.env` file. Do not use a real or reused password here, and never commit `.env` to GitHub.
 
 ## 8. Upload to GitHub – step by step
 
@@ -176,7 +207,7 @@ Adds all files in the project folder to the staging area.
 
 ### Step G: Commit
 ```bash
-git commit -m "Add Ramnad Mart supermarket blog application"
+git commit -m "Module 04: MongoDB integration and blog CRUD"
 ```
 Creates a saved version (commit) of the staged files.
 
@@ -201,14 +232,13 @@ If prompted, complete GitHub's browser sign-in/authentication flow.
 
 ### Step K: Verify
 Refresh your GitHub repository page. You should see:
-- `index.html`
-- `login.html`
-- `register.html`
-- `dashboard.html`
-- `create.html`
+- `index.html`, `blog.html`, `login.html`, `register.html`, `dashboard.html`, `create.html`, `edit.html`
 - `css/style.css`
 - `js/app.js`
+- `backend/` (server.js, seed.js, demo-posts.js, models/, package.json)
 - `README.md`
+
+Check that `backend/.env` is **not** on GitHub - it is listed in `.gitignore`.
 
 ## 9. How to upload later changes
 
@@ -234,14 +264,14 @@ git push
 | `git pull` | Download and integrate remote changes |
 | `git clone URL` | Copy a remote repository |
 
-## 11. Assignment checklist
+## 11. Assignment checklist (Module 04 - CRUD Operations)
 
-- [ ] Open project in VS Code
-- [ ] Run using Live Server
-- [ ] Test registration and login
-- [ ] Publish a sample blog
-- [ ] Check dashboard and home page
-- [ ] Test search and mobile layout
+- [x] Connect the application with MongoDB (Atlas M0 cluster)
+- [x] Store user credentials and blog posts securely (bcrypt + MongoDB)
+- [x] Retrieve and display all blogs from the database
+- [x] Blog detail page to view an individual blog (`blog.html?id=...`)
+- [x] Implement full CRUD: Create, Read, Update and Delete blogs
+- [x] Optional: Search Blogs filter (title / category / excerpt)
 - [ ] Push all files to GitHub
 - [ ] Copy GitHub repository URL
 - [ ] Publish a LinkedIn post with project summary and GitHub URL

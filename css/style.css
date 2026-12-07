@@ -57,6 +57,20 @@ input:focus, textarea:focus, select:focus { border-color: #75a98a; box-shadow: 0
 .blog-card .blog-meta { margin: auto 24px 0; padding-bottom: 20px; }
 .blog-category { align-self: flex-start; padding: 5px 10px; border-radius: 30px; color: var(--green-dark); background: #e9f5e8; font-size: .72rem; font-weight: 850; }
 .blog-meta { font-size: .8rem; }
+/* Blog detail page (blog.html) */
+.blog-detail { max-width: 760px; margin: 45px auto 30px; padding: 34px 38px; background: white; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 8px 25px rgba(29,61,43,.035); }
+.blog-detail h1 { font-size: 1.9rem; line-height: 1.25; margin: 14px 0 8px; }
+.blog-detail .detail-image { height: 300px; border-radius: 12px; margin-bottom: 6px; }
+.blog-detail .blog-category { display: inline-block; }
+.blog-body { white-space: pre-line; color: var(--ink); font-size: 1.02rem; line-height: 1.75; margin-top: 16px; }
+.detail-actions { display: flex; gap: 10px; margin-top: 22px; }
+/* Dashboard card actions (Edit / Delete) */
+.card-actions { display: flex; gap: 10px; margin: 0 24px 20px; }
+.small-button { padding: 9px 16px; font-size: .82rem; }
+.button-danger { background: #b23b3b; color: white; border: none; cursor: pointer; }
+.button-danger:hover { background: #932f2f; }
+.card-link { color: inherit; text-decoration: none; }
+.card-link:hover { color: var(--green); }
 .topic-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
 .topic-card { position: relative; overflow: hidden; background: white; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 8px 25px rgba(29,61,43,.035); display: flex; flex-direction: column; gap: 6px; transition: transform .18s, border-color .18s; }
 .topic-card:hover { transform: translateY(-3px); border-color: #a9cbb3; }

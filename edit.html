@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Blog | Ramnad Mart</title><link rel="stylesheet" href="css/style.css"><script src="js/app.js" defer></script>
+</head>
+<body class="auth-page">
+  <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">RM</span><span>Ramnad <b>Mart</b><small>FRESH CHOICES, BETTER LIVING</small></span></a><a class="back-link" href="dashboard.html">← Dashboard</a></header>
+  <main class="editor-wrap"><section class="editor-card">
+    <span class="eyebrow">UPDATE YOUR STORY</span><h1>Edit this story</h1><p class="muted">Change any detail and save your updated story.</p>
+    <form id="edit-form">
+      <label for="blog-title">Blog title</label><input id="blog-title" type="text" required maxlength="90" placeholder="Blog title">
+      <label for="blog-category">Category</label><select id="blog-category"><option>Fresh Fruits &amp; Vegetables</option><option>Grocery &amp; Shopping Tips</option><option>Recipes &amp; Food</option><option>Ramnad Local Updates</option><option>Offers &amp; Product Updates</option><option>Other</option></select>
+      <label for="blog-excerpt">Short description</label><textarea id="blog-excerpt" rows="3" required maxlength="180" placeholder="Describe your story in one or two sentences"></textarea>
+      <label for="blog-content">Your story</label><textarea id="blog-content" rows="10" required minlength="20" placeholder="Start writing your story here..."></textarea>
+      <p id="edit-message" class="form-message" role="status"></p>
+      <div class="form-actions"><a class="button button-light" href="dashboard.html">Cancel</a><button class="button button-primary" type="submit">Save Changes</button></div>
+    </form>
+  </section></main>
+</body>
+</html>
